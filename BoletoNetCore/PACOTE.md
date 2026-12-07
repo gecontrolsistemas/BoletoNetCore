@@ -48,3 +48,16 @@ teve, byte a byte. Atribuir `default(DateTime)` volta a ele, o que importa porqu
 
 O efeito colateral útil é o arquivo determinístico: com a data informada, duas gerações do mesmo
 lote saem idênticas, e a remessa passa a ser testável byte a byte.
+
+### Banco do Brasil CBR641 (CNAB400): prefixo do título `AI ` — desde `gecontrol.2`
+
+O registro 7 da remessa grava `AI ` (A, I, branco) nas posições 089-091, o prefixo do título, em
+vez de brancos. É o que o legado (CobreBem) gravava em todo registro 7 — no registro (comando 01)
+e na baixa (comando 02) — e o BB aceitou por anos; conferido em remessas reais em 07/12/2026.
+
+### Merge do upstream em `gecontrol.2`
+
+`gecontrol.2` traz também o merge do `upstream/master` de 27/11/2026 (até `fc0dd04`): Santander
+CNAB400 (dias de protesto e espécie do documento), Banese (047) carteira CS, Caixa SIG14
+(instruções de juros, multa e desconto) e Inter carteira 112 (campo livre). A base continua
+numerada `3.0.1.563` porque o esquema numera só os nossos patches; o commit exato está no nuspec.

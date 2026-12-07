@@ -13,7 +13,7 @@
   <PropertyGroup>
     <PackageId>Gecontrol.BoletoNetCore</PackageId>
     <Title>Gecontrol.BoletoNetCore</Title>
-    <Version>3.0.1.563-gecontrol.1</Version>
+    <Version>3.0.1.563-gecontrol.2</Version>
     <Authors>BoletoNetCore; Gecontrol Sistemas</Authors>
     <Company>Gecontrol Sistemas</Company>
     <PackageProjectUrl>https://github.com/gecontrolsistemas/BoletoNetCore/</PackageProjectUrl>
@@ -28,12 +28,18 @@
       O branch `master` do fork espelha o upstream; este pacote sai do branch `gecontrol`, que carrega
       os patches nossos sobre ele — cada um candidato a PR para o upstream.
       Patches nesta versão: data e hora de geração do arquivo de remessa informadas por quem gera,
-      em vez de lidas do relógio do processo (IBanco.DataGeracao).
+      em vez de lidas do relógio do processo (IBanco.DataGeracao); prefixo do título "AI " no
+      CBR641 (CNAB400) do Banco do Brasil, como o legado gravava.
     </Description>
     <PackageReleaseNotes>
       Base: upstream/master em 01/09/2026, um commit além do 3.0.1.562 do nuget.org.
       gecontrol.1: IBanco.DataGeracao — a data de gravação da remessa e o nome do arquivo deixam de
       vir de DateTime.Now. Sem atribuição o comportamento é o de antes, byte a byte.
+      gecontrol.2: Banco do Brasil CBR641 (CNAB400) grava "AI " no prefixo do título (089-091 do
+      registro 7), em vez de brancos — o que o legado gravava e o BB aceitou por anos. Traz também o
+      merge do upstream/master de 27/11/2026 (até fc0dd04): Santander CNAB400 (dias de protesto e
+      espécie), Banese carteira CS, Caixa SIG14 (instruções de juros, multa e desconto) e Inter
+      carteira 112 (campo livre).
     </PackageReleaseNotes>
     <PackageTags>boleto cnab banco</PackageTags>
     <TargetFramework>netstandard2.0</TargetFramework>
